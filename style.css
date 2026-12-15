@@ -2,12 +2,12 @@
     color-scheme: dark;
     font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
     color: #f5f7ff;
-    background: #10172b;
+    background: #080d20;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     --muted: #9da8c5;
-    --mint: #8df0c0;
+    --mint: #69f0c7;
 }
 
 * {
@@ -19,8 +19,8 @@ body {
     min-height: 100vh;
     margin: 0;
     background:
-        radial-gradient(ellipse at 50% 46%, rgba(35, 62, 103, 0.3), transparent 57%),
-        #10172b;
+        radial-gradient(ellipse at 50% 38%, rgba(62, 85, 156, 0.32), transparent 50%),
+        linear-gradient(135deg, #090d20 0%, #10183a 100%);
 }
 
 button {
@@ -76,10 +76,10 @@ button {
 
 .game-card {
     overflow: hidden;
-    border: 1px solid rgba(164, 183, 226, 0.13);
+    border: 1px solid rgba(139, 168, 235, 0.22);
     border-radius: 22px;
-    background: rgba(25, 34, 57, 0.82);
-    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.28);
+    background: rgba(18, 26, 51, 0.92);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.38), 0 0 44px rgba(69, 108, 201, 0.08);
 }
 
 .game-heading {
@@ -126,14 +126,15 @@ h1 {
 }
 
 .restart-button:hover {
-    border-color: rgba(141, 240, 192, 0.5);
-    background: rgba(141, 240, 192, 0.08);
+    border-color: rgba(105, 240, 199, 0.65);
+    background: rgba(105, 240, 199, 0.10);
+    box-shadow: 0 0 18px rgba(105, 240, 199, 0.08);
 }
 
 .game-frame {
     position: relative;
     overflow: hidden;
-    background: #a9ddf3;
+    background: #10183d;
     aspect-ratio: 16 / 9;
 }
 
