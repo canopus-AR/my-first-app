@@ -1,11 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#10172b">
+    <title>SKYBOUND — 横スクロールアクション</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
 </head>
 <body>
-    ようこそ私のページへ
+    <main class="game-shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="SKYBOUND ホーム">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>SKYBOUND</span>
+            </a>
+            <p class="topbar-note">小さな冒険のはじまり</p>
+        </header>
+
+        <section class="game-card" aria-label="横スクロールアクションゲーム">
+            <div class="game-heading">
+                <div>
+                    <p class="eyebrow">WORLD 01 <span>・</span> SUNNY ISLAND</p>
+                    <h1>空の島をかけぬけよう</h1>
+                </div>
+                <button class="restart-button" id="restart-button" type="button" aria-label="ゲームを最初からやり直す">
+                    <span aria-hidden="true">↻</span> やり直す
+                </button>
+            </div>
+
+            <div class="game-frame">
+                <canvas id="game" width="960" height="540" aria-label="ゲーム画面"></canvas>
+                <div class="game-overlay" id="game-overlay">
+                    <div class="overlay-card">
+                        <p class="eyebrow" id="overlay-eyebrow">READY, ADVENTURER?</p>
+                        <h2 id="overlay-title">冒険に出発！</h2>
+                        <p id="overlay-message">ジャンプで穴やトゲを避けて、島のゴールを目指そう。</p>
+                        <button class="primary-button" id="start-button" type="button">ゲームスタート <span aria-hidden="true">→</span></button>
+                    </div>
+                </div>
+                <div class="hud" aria-live="polite">
+                    <span class="hud-chip"><span aria-hidden="true">✦</span> <span id="coin-count">0</span> / 8</span>
+                    <div class="progress-track" aria-label="ゴールまでの進み具合">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="hud-label">GOAL</span>
+                </div>
+            </div>
+
+            <div class="game-footer">
+                <p class="desktop-controls"><kbd>←</kbd> <kbd>→</kbd> 移動 <span class="control-divider">/</span> <kbd>Space</kbd> ジャンプ</p>
+                <p class="mobile-hint">ボタンで移動・ジャンプ</p>
+                <div class="touch-controls" aria-label="タッチ操作">
+                    <button class="control-button" data-control="left" type="button" aria-label="左へ移動">←</button>
+                    <button class="control-button" data-control="right" type="button" aria-label="右へ移動">→</button>
+                    <button class="control-button jump-button" data-control="jump" type="button" aria-label="ジャンプ">JUMP <span aria-hidden="true">↑</span></button>
+                </div>
+                <p class="game-tip"><span aria-hidden="true">✧</span> コインを集めるといいことがあるかも</p>
+            </div>
+        </section>
+        <footer class="page-footer">自分のペースで、空の向こうまで。</footer>
+    </main>
 </body>
 </html>
