@@ -12,6 +12,7 @@ const WIDTH = canvas.width;
 const HEIGHT = canvas.height;
 const WORLD_WIDTH = 3820;
 const GROUND_Y = 450;
+const PLATFORM_DEPTH = 100;
 const PLAYER_SCALE = 1.2;
 const PLAYER_WIDTH = 34 * PLAYER_SCALE;
 const PLAYER_HEIGHT = 46 * PLAYER_SCALE;
@@ -36,13 +37,13 @@ const platforms = [
 ];
 
 const spikes = [
-    { x: 1030, width: 48 },
-    { x: 1300, width: 48 },
-    { x: 1775, width: 48 },
-    { x: 2135, width: 48 },
-    { x: 2670, width: 48 },
-    { x: 2850, width: 48 },
-    { x: 3350, width: 48 },
+    { x: 1080, width: 48 },
+    { x: 1340, width: 48 },
+    { x: 1870, width: 48 },
+    { x: 2160, width: 48 },
+    { x: 2440, width: 48 },
+    { x: 2730, width: 48 },
+    { x: 3440, width: 48 },
 ];
 
 const coins = [
@@ -113,6 +114,7 @@ function update(delta) {
     const direction = Number(input.right) - Number(input.left);
     player.vx = direction * SPEED;
     if (direction !== 0) player.facing = direction;
+    const previousX = player.x;
     player.x = Math.max(0, Math.min(WORLD_WIDTH - PLAYER_WIDTH, player.x + player.vx * delta));
 
     if (input.jumpRequested && player.grounded) {
@@ -133,6 +135,12 @@ function update(delta) {
             player.y = platform.y - PLAYER_HEIGHT;
             player.vy = 0;
             player.grounded = true;
+        } else if (player.y < HEIGHT + PLATFORM_DEPTH && player.y + PLAYER_HEIGHT > platform.y) {
+            if (player.vx > 0 && previousX + PLAYER_WIDTH <= platform.x && player.x + PLAYER_WIDTH > platform.x) {
+                player.x = platform.x - PLAYER_WIDTH;
+            } else if (player.vx < 0 && previousX >= platform.x + platform.width && player.x < platform.x + platform.width) {
+                player.x = platform.x + platform.width;
+            }
         }
     }
 
@@ -260,7 +268,7 @@ function drawLandscape() {
 function drawPlatforms() {
     for (const platform of platforms) {
         ctx.fillStyle = "#8b5a3c";
-        ctx.fillRect(platform.x, platform.y, platform.width, HEIGHT - platform.y + 100);
+        ctx.fillRect(platform.x, platform.y, platform.width, HEIGHT - platform.y + PLATFORM_DEPTH);
         ctx.fillStyle = "#65a84f";
         ctx.fillRect(platform.x, platform.y, platform.width, 11);
         ctx.fillStyle = "#b6d957";
