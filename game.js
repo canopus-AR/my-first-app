@@ -12,8 +12,9 @@ const WIDTH = canvas.width;
 const HEIGHT = canvas.height;
 const WORLD_WIDTH = 3820;
 const GROUND_Y = 450;
-const PLAYER_WIDTH = 34;
-const PLAYER_HEIGHT = 46;
+const PLAYER_SCALE = 1.2;
+const PLAYER_WIDTH = 34 * PLAYER_SCALE;
+const PLAYER_HEIGHT = 46 * PLAYER_SCALE;
 const GRAVITY = 1800;
 const SPEED = 270;
 const JUMP_SPEED = 690;
@@ -349,14 +350,20 @@ function drawGoal() {
 
 function drawPlayer() {
     if (invulnerableTime > 0 && Math.floor(invulnerableTime * 12) % 2 === 0) return;
-    const x = player.x;
-    const y = player.y;
+    const worldX = player.x;
+    const worldY = player.y;
     const bounce = player.grounded ? Math.sin(elapsed * 12) * (Math.abs(player.vx) > 0 ? 2 : 0) : 0;
 
     ctx.fillStyle = "rgba(105, 240, 199, 0.14)";
     ctx.beginPath();
-    ctx.ellipse(x + PLAYER_WIDTH / 2, y + PLAYER_HEIGHT + 3, 19, 5, 0, 0, Math.PI * 2);
+    ctx.ellipse(worldX + PLAYER_WIDTH / 2, worldY + PLAYER_HEIGHT + 3, 19 * PLAYER_SCALE, 5 * PLAYER_SCALE, 0, 0, Math.PI * 2);
     ctx.fill();
+
+    ctx.save();
+    ctx.translate(worldX, worldY);
+    ctx.scale(PLAYER_SCALE, PLAYER_SCALE);
+    const x = 0;
+    const y = 0;
 
     ctx.shadowColor = "#69f0c7";
     ctx.shadowBlur = 10;
@@ -387,6 +394,7 @@ function drawPlayer() {
     ctx.fillStyle = "#9dc7dd";
     ctx.fillRect(x + 3, y + 25 + bounce, 5, 8);
     ctx.fillRect(x + 27, y + 25 + bounce, 5, 8);
+    ctx.restore();
 }
 
 function roundedRect(x, y, width, height, radius) {
